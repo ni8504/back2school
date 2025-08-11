@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FitClub • Back‑to‑School Flash Banner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- RESET ---------- */
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;font-family:'Montserrat',sans-serif}
+
+    /* ---------- CONTAINER ---------- */
+    .banner-container{position:relative;width:100%;min-height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;overflow:hidden;color:#fff}
+
+    /* ---------- BACKGROUND (chalkboard + ruled paper accent) ---------- */
+    .banner-background{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#1f3328 0%, #0f1f19 100%);} /* chalkboard green */
+    .banner-background::after{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1535905748047-14b47c2b273d?auto=format&fit=crop&w=1920&q=60');background-size:cover;background-position:center;opacity:.15;filter:grayscale(40%) blur(1px);} /* subtle chalk texture */
+
+    /* Ruled paper strip at bottom */
+    .paper-strip{position:absolute;left:0;right:0;bottom:0;height:120px;background:repeating-linear-gradient(to bottom, #ffffff 0 22px, #d7e8ff 22px 24px);border-top:6px solid #e53935;opacity:.95;z-index:1;box-shadow:0 -10px 30px rgba(0,0,0,.35);} /* red margin + blue lines */
+
+    /* ---------- FLOATING DOODLES (pencils, books, etc.) ---------- */
+    .doodles{position:absolute;inset:0;pointer-events:none;z-index:1}
+    .doodle{position:absolute;top:-10%;user-select:none;animation:float 14s linear infinite;transform-origin:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+    @keyframes float{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(115vh) rotate(360deg)}}
+
+    /* ---------- CONTENT ---------- */
+    .banner-content{position:relative;z-index:2;max-width:960px;padding:32px}
+    .kicker{font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:#ffd54f;margin-bottom:.2em}
+    .main-message{font-size:3.1em;line-height:1.05;margin-bottom:.35em;text-shadow:0 3px 12px rgba(0,0,0,.55)}
+    .accent{color:#4dd0e1}
+
+    .highlights{font-size:1.6em;line-height:1.35;margin-bottom:.6em}
+    .highlights div{margin:.25em 0;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+
+    .date-pill{display:inline-block;margin-top:.4em;padding:.35em .75em;border-radius:999px;background:#ffd54f;color:#1b1b1b;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+
+    /* Countdown */
+    #countdown{font-size:2em;font-weight:800;margin-top:.5em;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px){
+      .main-message{font-size:2.2em}
+      .highlights{font-size:1.25em}
+      #countdown{font-size:1.6em}
+    }
+    @media (max-width: 480px){
+      .main-message{font-size:1.7em}
+      .highlights{font-size:1.05em}
+      #countdown{font-size:1.3em}
+    }
+  </style>
+</head>
+<body>
+  <div class="banner-container">
+    <div class="banner-background"></div>
+    <div class="paper-strip" aria-hidden="true"></div>
+    <div class="doodles" aria-hidden="true"></div>
+
+    <div class="banner-content">
+      <div class="kicker">Back to School • One Day Only</div>
+      <div class="main-message">Sharpen Your Start: <span class="accent">$5 Down</span> + <span class="accent">First Month FREE</span></div>
+      <div class="highlights">
+        <div>📚 New‑semester energy. <strong>Class is in session.</strong></div>
+        <div>✏️ Reset your routine—strength, classes & cardio <em>(sauna = extra credit)</em>.</div>
+      </div>
+      <div class="date-pill">Valid only Monday, August 11, 2025</div>
+      <div id="countdown"></div>
+    </div>
+  </div>
+
+  <!-- JS: Doodles + Countdown (to local midnight on Aug 11, 2025) -->
+  <script>
+    // Floating doodles
+    const doodleContainer = document.querySelector('.doodles');
+    const icons = ['✏️','📚','📓','📏','🧮','🖍️','🎒'];
+    for (let i = 0; i < 55; i++) {
+      const el = document.createElement('div');
+      el.className = 'doodle';
+      el.textContent = icons[Math.floor(Math.random()*icons.length)];
+      el.style.fontSize = (Math.random()*1.2 + 0.6) + 'em';
+      el.style.left = Math.random()*100 + '%';
+      el.style.animationDuration = (Math.random()*8 + 8) + 's';
+      el.style.animationDelay = (Math.random()*10) + 's';
+      el.style.opacity = (Math.random()*0.4 + 0.45).toFixed(2);
+      doodleContainer.appendChild(el);
+    }
+
+    // Countdown to end of Aug 11, 2025 local time
+    const target = new Date(2025, 7, 12, 0, 0, 0); // Months are 0-indexed: 7 = August; local time
+    const cd = document.getElementById('countdown');
+    function tick(){
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) { cd.textContent = 'Offer expired'; return; }
+      const h = Math.floor(diff/1000/3600);
+      const m = Math.floor((diff/1000%3600)/60);
+      const s = Math.floor(diff/1000%60);
+      cd.textContent = `${h}h ${m}m ${s}s left today`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
